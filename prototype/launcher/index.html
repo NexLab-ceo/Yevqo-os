@@ -22,7 +22,7 @@ button.primary{background:var(--ink);color:white}.section-head{display:flex;just
 .books{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
 .book{border:1px solid var(--line);padding:10px;min-height:125px;background:#fff}.book .mini{height:60px;border:1px solid #888;margin-bottom:8px;background:repeating-linear-gradient(0deg,#eee 0 7px,#d5d5d0 7px 9px)}.book b{display:block;font-size:13px}.book span{font-size:11px;color:#666}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.app{border:1px solid var(--line);padding:12px 5px;text-align:center;background:#fff;cursor:pointer}.app .glyph{font-size:25px;font-weight:bold;display:block;margin-bottom:7px}.app span:last-child{font-size:12px;font-weight:bold}
+.app{border:1px solid var(--line);padding:12px 5px;text-align:center;background:#fff;cursor:pointer;text-decoration:none;color:var(--ink);display:block}.app .glyph{font-size:25px;font-weight:bold;display:block;margin-bottom:7px}.app span:last-child{font-size:12px;font-weight:bold}
 nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
 nav button{border:0;border-right:1px solid var(--line);padding:13px 4px;font-size:12px;background:var(--paper)}
 nav button[aria-current=page]{background:var(--ink);color:white}
@@ -47,7 +47,7 @@ nav button[aria-current=page]{background:var(--ink);color:white}
 <button class="app" data-action="Библиотека"><span class="glyph">▤</span><span>Книги</span></button>
 <button class="app" data-action="Заметки"><span class="glyph">✎</span><span>Заметки</span></button>
 <button class="app" data-action="Словарь"><span class="glyph">А</span><span>Словарь</span></button>
-<button class="app" data-action="Настройки"><span class="glyph">⚙</span><span>Настройки</span></button>
+<button class="app" data-action="Настройки"><span class="glyph">⚙</span><span>Настройки</span></button>\n<a class="app" href="https://books.yandex.ru/" aria-label="Открыть Яндекс Книги"><span class="glyph">Я</span><span>Яндекс Книги</span></a>
 </section><div class="toast" id="toast" role="status"></div>
 </main>
 <nav aria-label="Основная навигация">
@@ -66,7 +66,7 @@ library:['Библиотека','Все книги','Здесь будут кн�
 apps:['Приложения','Ваши инструменты','Заметки · Словарь · Читалка · Yevqo Books','Открыть приложение'],
 settings:['Настройки','Настройки устройства','Внешний вид · Шрифт · Интерфейс · О системе','Параметры']
 }[name];
-screen.innerHTML='<div class="eyebrow">Yevqo Launcher</div><h1>'+data[1]+'</h1><p class="sub">'+data[2]+'</p><div class="resume"><div><h2>'+data[0]+'</h2><p>Раздел интерфейса в разработке</p><button class="primary" id="action">'+data[3]+'</button></div></div><button id="back">← На главную</button><div class="toast" id="toast" role="status"></div>';
+const extra=name==='apps'?'<section class="resume"><div><h2>Яндекс Книги</h2><p>Официальный веб-каталог книг и аудио. Для чтения может потребоваться современный браузер и вход в аккаунт.</p><a class="primary" style="display:inline-block;text-decoration:none;padding:9px 13px;background:#111;color:#fff" href="https://books.yandex.ru/">Открыть Яндекс Книги ↗</a></div></section>':'';\nscreen.innerHTML='<div class="eyebrow">Yevqo Launcher</div><h1>'+data[1]+'</h1><p class="sub">'+data[2]+'</p><div class="resume"><div><h2>'+data[0]+'</h2><p>Раздел интерфейса в разработке</p><button class="primary" id="action">'+data[3]+'</button></div></div>'+extra+'<button id="back">← На главную</button><div class="toast" id="toast" role="status"></div>';
 document.getElementById('back').onclick=()=>page('home');document.getElementById('action').onclick=()=>notify(data[0]);
 toast=document.getElementById('toast');
 }
