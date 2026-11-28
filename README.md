@@ -47,4 +47,4 @@ A lightweight, E-Ink-first custom system layer for the Amazon Kindle Touch (D012
 
 <escape>⚠️</escape> Initial repository setup. No installer or device modifications are provided yet.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the initial technical design, [docs/DEVICE-RESEARCH.md](docs/DEVICE-RESEARCH.md) for verified hardware research, [docs/BOOT-AND-OS-STRATEGY.md](docs/BOOT-AND-OS-STRATEGY.md) for the standalone OS bring-up plan, and [ROADMAP.md](ROADMAP.md) for development phases.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the initial technical design, [docs/DEVICE-RESEARCH.md](docs/DEVICE-RESEARCH.md) for verified hardware research, [docs/BOOT-AND-OS-STRATEGY.md](docs/BOOT-AND-OS-STRATEGY.md) for the standalone OS bring-up plan, [docs/YANDEX-BOOKS-INTEGRATION.md](docs/YANDEX-BOOKS-INTEGRATION.md) for the Yandex Books shortcut and compatibility limits, and [ROADMAP.md](ROADMAP.md) for development phases.
