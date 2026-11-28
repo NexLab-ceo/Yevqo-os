@@ -84,7 +84,7 @@ This layout is a proposal. Runtime language and UI framework remain unselected u
 - Preserve original annotations wherever possible.
 
 ### Integrations
-- Yevqo Books: begin with permitted links and user-owned, DRM-free imports. Do not promise a native Yandex Books app on this device.
+- Yevqo Books: the launcher exposes a shortcut to the official https://books.yandex.ru/ website. This is only a browser link; the Kindle Touch browser may be too old for the current site, login, DRM-protected streaming, or audio playback. Do not promise a native Yandex Books app or offline access to subscription titles. User-owned DRM-free files may be imported separately when supported.
 - Yevqo Cloud: later optional sync adapter. Design for old TLS/network limitations and allow a phone/desktop relay if direct Kindle connectivity is unreliable.
 - Network features must fail gracefully when Wi-Fi, certificates, or remote APIs are unavailable.
 
