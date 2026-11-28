@@ -6,13 +6,13 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` verified complete
 - [x] Create project repository documentation.
 - [ ] Confirm exact device model and firmware on the Kindle.
 - [ ] Collect non-sensitive device diagnostics (CPU architecture, memory, mounts, available commands, free storage).
-- [ ] Verify a Kindle Touch-specific jailbreak and recovery path from trusted documentation.
+- [x] Research Kindle Touch-specific jailbreak and recovery references; device-side confirmation remains open.
 - [ ] Document current stock UI launch and application integration mechanisms.
 
-## Phase 1 — Safe development foundation
+## Phase 1 — Safe development foundation\n\nCurrent: read-only probe and standalone-OS architecture strategy committed. No device has been modified.
 - [ ] Select the lightest compatible implementation language/toolkit.
 - [ ] Define configuration, logging, and data directories.
-- [ ] Create a capability-detection command that makes no system changes.
+- [x] Add read-only capability/device probe script; execution on physical device remains open.
 - [ ] Add backup and rollback scripts.
 - [ ] Establish an emulator/mock mode for UI development where practical.
 
