@@ -55,7 +55,7 @@ nav button[aria-current=page]{background:var(--ink);color:white}
 </nav>
 </div>
 <script>
-const screen=document.getElementById('screen'),toast=document.getElementById('toast');
+const screen=document.getElementById('screen');let toast=document.getElementById('toast');
 const home=screen.innerHTML;
 function notify(s){toast.textContent=s+' — пока демонстрационный экран';toast.style.display='block'}
 function page(name){
