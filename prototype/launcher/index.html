@@ -66,7 +66,8 @@ library:['Библиотека','Все книги','Здесь будут кн�
 apps:['Приложения','Ваши инструменты','Заметки · Словарь · Читалка · Yevqo Books','Открыть приложение'],
 settings:['Настройки','Настройки устройства','Внешний вид · Шрифт · Интерфейс · О системе','Параметры']
 }[name];
-const extra=name==='apps'?'<section class="resume"><div><h2>Яндекс Книги</h2><p>Официальный веб-каталог книг и аудио. Для чтения может потребоваться современный браузер и вход в аккаунт.</p><a class="primary" style="display:inline-block;text-decoration:none;padding:9px 13px;background:#111;color:#fff" href="https://books.yandex.ru/">Открыть Яндекс Книги ↗</a></div></section>':'';\nscreen.innerHTML='<div class="eyebrow">Yevqo Launcher</div><h1>'+data[1]+'</h1><p class="sub">'+data[2]+'</p><div class="resume"><div><h2>'+data[0]+'</h2><p>Раздел интерфейса в разработке</p><button class="primary" id="action">'+data[3]+'</button></div></div>'+extra+'<button id="back">← На главную</button><div class="toast" id="toast" role="status"></div>';
+const extra=name==='apps'?'<section class="resume"><div><h2>Яндекс Книги</h2><p>Официальный веб-каталог книг и аудио. Для чтения может потребоваться современный браузер и вход в аккаунт.</p><a class="primary" style="display:inline-block;text-decoration:none;padding:9px 13px;background:#111;color:#fff" href="https://books.yandex.ru/">Открыть Яндекс Книги ↗</a></div></section>':'';
+screen.innerHTML='<div class="eyebrow">Yevqo Launcher</div><h1>'+data[1]+'</h1><p class="sub">'+data[2]+'</p><div class="resume"><div><h2>'+data[0]+'</h2><p>Раздел интерфейса в разработке</p><button class="primary" id="action">'+data[3]+'</button></div></div>'+extra+'<button id="back">← На главную</button><div class="toast" id="toast" role="status"></div>';
 document.getElementById('back').onclick=()=>page('home');document.getElementById('action').onclick=()=>notify(data[0]);
 toast=document.getElementById('toast');
 }
