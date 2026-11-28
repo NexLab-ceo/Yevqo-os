@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yevqo Launcher — prototype</title>
+<style>
+:root{color-scheme:light;--ink:#111;--paper:#f7f7f4;--mid:#777;--line:#c9c9c4;--soft:#e9e9e4}
+*{box-sizing:border-box}body{margin:0;background:#deded9;color:var(--ink);font:16px/1.35 Arial, sans-serif;display:flex;justify-content:center;padding:24px}
+.device{width:min(600px,100%);min-height:800px;background:var(--paper);border:2px solid #222;box-shadow:0 12px 40px #0002;display:flex;flex-direction:column}
+header{padding:22px 26px 16px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1.5px}.brand small{display:block;font-size:10px;letter-spacing:2px;font-weight:600;margin-top:1px}
+.status{font-size:12px;text-align:right;color:#333}.status b{display:block;font-size:15px;color:var(--ink)}
+main{padding:24px 26px;flex:1}.eyebrow{font-size:11px;font-weight:bold;letter-spacing:1.8px;color:var(--mid);text-transform:uppercase}
+h1{font-size:31px;letter-spacing:-1.2px;margin:6px 0 4px}p.sub{color:#555;margin:0 0 22px}
+.resume{border:2px solid var(--ink);padding:15px;display:flex;gap:16px;align-items:center;margin-bottom:26px}
+.cover{width:72px;height:98px;border:2px solid var(--ink);background:repeating-linear-gradient(0deg,#eee 0 8px,#d8d8d2 8px 10px);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;flex-shrink:0}
+.resume h2{font-size:18px;margin:0 0 5px}.resume p{font-size:13px;color:#555;margin:0 0 10px}
+button{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);padding:9px 13px;font-weight:bold;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #555;outline-offset:3px}
+button.primary{background:var(--ink);color:white}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.section-head h2{font-size:18px;margin:0}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.book{border:1px solid var(--line);padding:10px;min-height:125px;background:#fff}.book .mini{height:60px;border:1px solid #888;margin-bottom:8px;background:repeating-linear-gradient(0deg,#eee 0 7px,#d5d5d0 7px 9px)}.book b{display:block;font-size:13px}.book span{font-size:11px;color:#666}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.app{border:1px solid var(--line);padding:12px 5px;text-align:center;background:#fff;cursor:pointer}.app .glyph{font-size:25px;font-weight:bold;display:block;margin-bottom:7px}.app span:last-child{font-size:12px;font-weight:bold}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+nav button{border:0;border-right:1px solid var(--line);padding:13px 4px;font-size:12px;background:var(--paper)}
+nav button[aria-current=page]{background:var(--ink);color:white}
+.toast{position:sticky;bottom:10px;background:var(--ink);color:white;padding:10px 14px;margin-top:14px;font-size:13px;display:none}
+@media(max-width:480px){body{padding:0}.device{border:0;min-height:100vh}.books{grid-template-columns:repeat(2,1fr)}main{padding:20px}.apps{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="device">
+<header><div class="brand">yevqo<small>INK · LAUNCHER</small></div><div class="status"><b>10:28　 ▰ 82%</b>Пятница, 28 ноября</div></header>
+<main id="screen" aria-live="polite">
+<div class="eyebrow">Главная · добро пожаловать</div><h1>Продолжить чтение</h1><p class="sub">Ваша библиотека — в одном касании.</p>
+<section class="resume"><div class="cover">Я</div><div><h2>Мастер и Маргарита</h2><p>Михаил Булгаков · Последнее чтение: сегодня</p><button class="primary" data-action="Читалка">Продолжить →</button></div></section>
+<div class="section-head"><h2>Недавние книги</h2><button data-page="library">Вся библиотека</button></div>
+<section class="books">
+<div class="book"><div class="mini"></div><b>Мастер и Маргарита</b><span>М. Булгаков</span></div>
+<div class="book"><div class="mini"></div><b>Пикник на обочине</b><span>А. и Б. Стругацкие</span></div>
+<div class="book"><div class="mini"></div><b>Солярис</b><span>С. Лем</span></div>
+</section>
+<div class="section-head"><h2>Приложения</h2><button data-page="apps">Все →</button></div>
+<section class="apps">
+<button class="app" data-action="Библиотека"><span class="glyph">▤</span><span>Книги</span></button>
+<button class="app" data-action="Заметки"><span class="glyph">✎</span><span>Заметки</span></button>
+<button class="app" data-action="Словарь"><span class="glyph">А</span><span>Словарь</span></button>
+<button class="app" data-action="Настройки"><span class="glyph">⚙</span><span>Настройки</span></button>
+</section><div class="toast" id="toast" role="status"></div>
+</main>
+<nav aria-label="Основная навигация">
+<button data-page="home" aria-current="page">⌂　Главная</button><button data-page="library">▤　Библиотека</button><button data-page="apps">▦　Приложения</button><button data-page="settings">⚙　Настройки</button>
+</nav>
+</div>
+<script>
+const screen=document.getElementById('screen'),toast=document.getElementById('toast');
+const home=screen.innerHTML;
+function notify(s){toast.textContent=s+' — пока демонстрационный экран';toast.style.display='block'}
+function page(name){
+document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+if(name==='home'){screen.innerHTML=home;wire();return}
+const data={
+library:['Библиотека','Все книги','Здесь будут книги, коллекции, поиск и избранное.','＋ Импорт книг'],
+apps:['Приложения','Ваши инструменты','Заметки · Словарь · Читалка · Yevqo Books','Открыть приложение'],
+settings:['Настройки','Настройки устройства','Внешний вид · Шрифт · Интерфейс · О системе','Параметры']
+}[name];
+screen.innerHTML='<div class="eyebrow">Yevqo Launcher</div><h1>'+data[1]+'</h1><p class="sub">'+data[2]+'</p><div class="resume"><div><h2>'+data[0]+'</h2><p>Раздел интерфейса в разработке</p><button class="primary" id="action">'+data[3]+'</button></div></div><button id="back">← На главную</button><div class="toast" id="toast" role="status"></div>';
+document.getElementById('back').onclick=()=>page('home');document.getElementById('action').onclick=()=>notify(data[0]);
+toast=document.getElementById('toast');
+}
+function wire(){screen.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));screen.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>notify(b.dataset.action))}
+wire();document.querySelectorAll('nav [data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+</script>
+</body></html>
