@@ -17,8 +17,8 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` verified complete
 - [ ] Establish an emulator/mock mode for UI development where practical.
 
 ## Phase 2 — Yevqo interface
-- [ ] Yevqo Launcher navigation prototype.
-- [ ] Yevqo Home screen.
+- [x] Browser-based Yevqo Launcher navigation prototype (device port remains open).
+- [x] Initial Yevqo Home screen prototype (device rendering remains untested).
 - [ ] E-Ink typography, spacing, and grayscale asset rules.
 - [ ] Touch navigation and reliable exit to stock Kindle UI.
 - [ ] Test refresh behavior and responsiveness on the actual device.
@@ -37,7 +37,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` verified complete
 - [ ] Recovery and reset workflow.
 
 ## Phase 5 — Optional integrations
-- [ ] Yevqo Books: permitted Yandex Books entry/link workflow.
+- [x] Yevqo Books: official Yandex Books web shortcut added to launcher; Kindle browser compatibility remains unverified.
 - [ ] DRM-free user-owned book import workflow.
 - [ ] Yevqo Cloud protocol and companion-relay design.
 - [ ] Sync conflict handling and offline queue.
